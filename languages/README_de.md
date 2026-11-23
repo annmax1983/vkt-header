@@ -64,7 +64,7 @@ Aktiviere eine Regel mit dem Schalter im Side Panel. Der Hauptschalter oben stop
 | **Voreinstellungen** | Schnell hinzufügen: Mobile UA, Bot UA, Referer, XFF |
 | **Jeder Tab** | Regeln sind global — keine Tab-Isolation, kein Umschalten pro Tab |
 | **Session Rules** | `declarativeNetRequest` Session Rules — werden beim Neustart automatisch gelöscht und beim Browser-Start wieder angewendet |
-| **Import / Export** | JSON-Backup und Wiederherstellung aller Regeln *(Pro)* |
+| **Export / Import** | Alle Regeln als JSON oder als verschlüsselte Datei exportieren (gratis); ein ganzes Backup einspielen (Pro) |
 
 ---
 
@@ -85,11 +85,12 @@ Aktiviere eine Regel mit dem Schalter im Side Panel. Der Hauptschalter oben stop
 
 | | Kostenlos | Pro |
 |---|---|---|
-| Regeln | max. 5 | Unbegrenzt |
-| Header pro Regel | max. 5 | Unbegrenzt |
+| Regeln | max. 10 | Unbegrenzt |
+| Header pro Regel | max. 10 | Unbegrenzt |
 | Domain-Matching | ✅ | ✅ |
 | Globale Regeln (leere URL) | ✅ | ✅ |
-| Import / Export | ❌ Nur Pro | ✅ |
+| Alle Regeln als JSON exportieren | ✅ | ✅ |
+| JSON-Backup importieren (ersetzt den ganzen Regelsatz) | ❌ Nur Pro | ✅ |
 | Voreinstellungen | ✅ | ✅ |
 
 ---
@@ -163,7 +164,7 @@ vkt-header folgt den Prinzipien von Privacy-by-Design:
    Browser-geschützte Header (Host, Origin usw.) können von Erweiterungen nicht verändert werden. Das ist eine Browser-Sicherheitsbeschränkung, kein Bug.
 
 4. **Wie übertrage ich Regeln auf ein anderes Gerät?**
-   Einstellungen → Exportieren, um ein JSON-Backup herunterzuladen, dann auf dem anderen Gerät importieren.
+   Einstellungen → Exportieren, um ein JSON-Backup herunterzuladen, dann auf dem anderen Gerät importieren (Export gratis, das Einspielen des Backups braucht Pro).
 
 5. **Die Startseite / erste Navigation zeigt den Header nicht?**
    DNR-Regeln gelten nicht für Anfragen aus dem Browser-Cache. Nach Aktivierung einer Regel die Seite hard-refreshen (Strg+Umschalt+R) oder erneut öffnen — die Navigationsanfrage trägt dann den Header. Cached Sub-Ressourcen verhalten sich ebenso.

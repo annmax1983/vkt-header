@@ -64,7 +64,7 @@ Activa una regla con su interruptor en el panel lateral. El interruptor maestro 
 | **Preajustes** | Añade rápidamente cabeceras comunes: UA móvil, UA de bot, Referer, XFF |
 | **Cualquier pestaña** | Las reglas son globales — sin aislamiento por pestaña, sin interruptores por pestaña |
 | **Session Rules** | Session rules de `declarativeNetRequest` — se borran al reiniciar, se vuelven a aplicar al iniciar el navegador |
-| **Importar / Exportar** | Respaldo y restauración JSON de todas las reglas *(Pro)* |
+| **Exportar / Importar** | Exporta todas las reglas en JSON o en un archivo cifrado (gratis); restaurar una copia completa (Pro) |
 
 ---
 
@@ -85,11 +85,12 @@ Activa una regla con su interruptor en el panel lateral. El interruptor maestro 
 
 | | Gratis | Pro |
 |---|---|---|
-| Reglas | 5 como máximo | Ilimitadas |
-| Cabeceras por regla | 5 como máximo | Ilimitadas |
+| Reglas | 10 como máximo | Ilimitadas |
+| Cabeceras por regla | 10 como máximo | Ilimitadas |
 | Coincidencia por dominio | ✅ | ✅ |
 | Reglas globales (URL vacía) | ✅ | ✅ |
-| Importar / Exportar | ❌ Solo Pro | ✅ |
+| Exportar todas las reglas en JSON | ✅ | ✅ |
+| Importar una copia JSON (sustituye todo el conjunto) | ❌ Solo Pro | ✅ |
 | Preajustes | ✅ | ✅ |
 
 ---
@@ -163,7 +164,7 @@ vkt-header sigue principios de privacidad desde el diseño:
    Las cabeceras protegidas por el navegador (Host, Origin, etc.) no pueden ser modificadas por extensiones. Es una restricción de seguridad del navegador, no un error.
 
 4. **¿Cómo transfiero reglas a otro dispositivo?**
-   Abre Configuración → Exportar para descargar un respaldo JSON, luego impórtalo en el otro dispositivo.
+   Abre Configuración → Exportar para descargar un respaldo JSON, luego impórtalo en el otro dispositivo (exportar es gratis; restaurar el respaldo requiere Pro).
 
 5. **¿La página principal / primera navegación no muestra la cabecera?**
    Las reglas DNR no se aplican a solicitudes servidas desde la caché del navegador. Después de activar una regla, recarga la página forzadamente (Ctrl+Shift+R) o vuelve a abrirla — la solicitud de navegación llevará la cabecera. Los sub-recursos en caché se comportan igual.

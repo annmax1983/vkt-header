@@ -64,7 +64,7 @@ Activez une règle avec son commutateur dans le panneau latéral. Le commutateur
 | **Préréglages** | Ajout rapide d'en-têtes courants : UA mobile, UA bot, Referer, XFF |
 | **Tout onglet** | Les règles sont globales — pas d'isolation par onglet, pas de bascule par onglet |
 | **Session rules** | Règles de session `declarativeNetRequest` — effacement auto au redémarrage, réapplication auto au démarrage |
-| **Import / Export** | Sauvegarde et restauration JSON de toutes les règles *(Pro)* |
+| **Export / Import** | Exporter toutes les règles en JSON ou dans un fichier chiffré (gratuit) ; restaurer une sauvegarde complète (Pro) |
 
 ---
 
@@ -85,11 +85,12 @@ Activez une règle avec son commutateur dans le panneau latéral. Le commutateur
 
 | | Gratuit | Pro |
 |---|---|---|
-| Règles | 5 max | Illimité |
-| En-têtes par règle | 5 max | Illimité |
+| Règles | 10 max | Illimité |
+| En-têtes par règle | 10 max | Illimité |
 | Correspondance par domaine | ✅ | ✅ |
 | Règles globales (URL vide) | ✅ | ✅ |
-| Import / Export | ❌ Pro uniquement | ✅ |
+| Exporter toutes les règles en JSON | ✅ | ✅ |
+| Importer une sauvegarde JSON (remplace tout le jeu) | ❌ Pro uniquement | ✅ |
 | Préréglages | ✅ | ✅ |
 
 ---
@@ -163,7 +164,7 @@ vkt-header respecte les principes de confidentialité dès la conception :
    Les en-têtes protégés par le navigateur (Host, Origin, etc.) ne peuvent pas être modifiés par les extensions. C'est une restriction de sécurité du navigateur, pas un bug.
 
 4. **Comment transférer des règles vers un autre appareil ?**
-   Ouvrez les Paramètres → Exporter pour télécharger une sauvegarde JSON, puis importez-la sur l'autre appareil.
+   Ouvrez les Paramètres → Exporter pour télécharger une sauvegarde JSON, puis importez-la sur l'autre appareil (l'export est gratuit, la restauration de la sauvegarde demande Pro).
 
 5. **La page d'accueil / la première navigation n'affiche pas l'en-tête ?**
    Les règles DNR ne s'appliquent pas aux requêtes servies depuis le cache du navigateur. Après avoir activé une règle, forcez le rafraîchissement (Ctrl+Shift+R) ou rouvrez la page — la requête de navigation portera alors l'en-tête. Les sous-ressources en cache se comportent de la même façon.
