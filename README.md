@@ -162,7 +162,7 @@ vkt-header follows privacy-by-design principles:
 - ✅ All rules stored in the extension's local storage (`storage.local`) — **your rules are never uploaded — the only request is optional license validation**
 - ✅ Session rules auto-clear on browser restart and re-apply automatically on browser start
 - ✅ No analytics, no tracking, no cookies
-- ✅ Some headers (Host, Origin) are browser-protected and cannot be modified
+- ✅ A header the browser refuses is reported on the rule card with a ⚠ — never a rule that silently does nothing
 - ✅ For development and debugging purposes only
 
 ### Permissions
@@ -189,8 +189,8 @@ Firefox therefore shows one permission less than Chrome / Edge in *Add-ons Manag
 2. **Rules disappear after restarting the browser?**
    Session rules are cleared on restart by design, and vkt-header automatically re-applies all enabled rules when the browser starts.
 
-3. **Some headers can't be modified?**
-   Browser-protected headers (Host, Origin, etc.) cannot be modified by extensions. This is a browser security restriction, not a bug.
+3. **A header didn't change?**
+   Chrome and Edge let `declarativeNetRequest` set `Host` and `Origin`, so almost every header works. Firefox needs host permission for the new `Host` value, which this extension already asks for. If the browser still refuses one of your headers, the rule card marks it with a ⚠ and names it — the rule is saved, that header simply does not apply.
 
 4. **How do I transfer rules to another device?**
    With Pro, turn on **Settings → Sync**: rules then travel through the account your browser is already signed into (Chrome sync / the Microsoft account in Edge, via `chrome.storage.sync`) and never through our servers. Without Pro, or for a set too large for the browser's sync quota, use Export to download a JSON backup and Import it on the other device (Pro).

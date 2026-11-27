@@ -135,7 +135,7 @@ vkt-header folgt den Prinzipien von Privacy-by-Design:
 - ✅ Alle Regeln in `storage.local` gespeichert — **keine Regeln werden hochgeladen; die einzige Anfrage ist die optionale Lizenzprüfung**
 - ✅ Session Rules werden beim Browser-Neustart automatisch gelöscht und beim Browser-Start wieder angewendet
 - ✅ Keine Analytik, kein Tracking, keine Cookies
-- ✅ Einige Header (Host, Origin) sind browser-geschützt und können nicht verändert werden
+- ✅ Vom Browser abgelehnte Header werden auf der Regelkarte mit ⚠ gemeldet, statt still zu verschwinden
 - ✅ Nur für Entwicklungs- und Debugging-Zwecke
 
 ### Berechtigungen
@@ -160,8 +160,8 @@ vkt-header folgt den Prinzipien von Privacy-by-Design:
 2. **Regeln verschwinden nach Browser-Neustart?**
    Session Rules werden beim Neustart designbedingt gelöscht, und vkt-header wendet alle aktivierten Regeln beim Browser-Start automatisch wieder an.
 
-3. **Manche Header können nicht verändert werden?**
-   Browser-geschützte Header (Host, Origin usw.) können von Erweiterungen nicht verändert werden. Das ist eine Browser-Sicherheitsbeschränkung, kein Bug.
+3. **Ein Header wurde nicht verändert?**
+   Chrome und Edge erlauben es `declarativeNetRequest`, `Host` und `Origin` zu setzen — praktisch jeder Header funktioniert. Firefox braucht für den neuen `Host`-Wert eine Host-Berechtigung, die diese Extension bereits anfragt. Lehnt der Browser einen Header trotzdem ab, markiert die Regelkarte ihn mit ⚠ und nennt ihn beim Namen: Die Regel bleibt gespeichert, nur dieser Header greift nicht.
 
 4. **Wie übertrage ich Regeln auf ein anderes Gerät?**
    Einstellungen → Exportieren, um ein JSON-Backup herunterzuladen, dann auf dem anderen Gerät importieren (Export gratis, das Einspielen des Backups braucht Pro).

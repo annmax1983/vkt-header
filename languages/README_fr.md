@@ -135,7 +135,7 @@ vkt-header respecte les principes de confidentialité dès la conception :
 - ✅ Toutes les règles stockées dans `storage.local` — **aucune règle n'est envoyée ; la seule requête est la validation facultative de licence**
 - ✅ Les session rules s'effacent automatiquement au redémarrage et se réappliquent au démarrage
 - ✅ Pas d'analytics, pas de suivi, pas de cookies
-- ✅ Certains en-têtes (Host, Origin) sont protégés par le navigateur et ne peuvent pas être modifiés
+- ✅ Les en-têtes refusés par le navigateur sont signalés sur la carte de la règle par un ⚠ au lieu de disparaître sans rien dire
 - ✅ Uniquement à des fins de développement et de débogage
 
 ### Permissions
@@ -160,8 +160,8 @@ vkt-header respecte les principes de confidentialité dès la conception :
 2. **Les règles disparaissent après le redémarrage du navigateur ?**
    Les session rules sont effacées au redémarrage par conception, et vkt-header réapplique automatiquement toutes les règles activées au démarrage.
 
-3. **Certains en-têtes ne peuvent pas être modifiés ?**
-   Les en-têtes protégés par le navigateur (Host, Origin, etc.) ne peuvent pas être modifiés par les extensions. C'est une restriction de sécurité du navigateur, pas un bug.
+3. **Un en-tête n'a pas changé ?**
+   Chrome et Edge laissent `declarativeNetRequest` fixer `Host` et `Origin`, donc presque tous les en-têtes fonctionnent. Firefox exige une permission d'hôte pour la nouvelle valeur de `Host`, que cette extension demande déjà. Si le navigateur refuse malgré tout un en-tête, la carte de la règle le signale par un ⚠ et le nomme : la règle reste enregistrée, seul cet en-tête ne s'applique pas.
 
 4. **Comment transférer des règles vers un autre appareil ?**
    Ouvrez les Paramètres → Exporter pour télécharger une sauvegarde JSON, puis importez-la sur l'autre appareil (l'export est gratuit, la restauration de la sauvegarde demande Pro).

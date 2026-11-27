@@ -135,7 +135,7 @@ vkt-header sigue principios de privacidad desde el diseño:
 - ✅ Todas las reglas se almacenan en `storage.local` — **las reglas nunca se suben; la única petición es la validación opcional de la licencia**
 - ✅ Las session rules se borran al reiniciar el navegador y se vuelven a aplicar automáticamente al iniciar el navegador
 - ✅ Sin analíticas, sin rastreo, sin cookies
-- ✅ Algunas cabeceras (Host, Origin) están protegidas por el navegador y no pueden modificarse
+- ✅ Las cabeceras que el navegador rechaza se marcan en la tarjeta de la regla con ⚠, en lugar de desaparecer sin decir nada
 - ✅ Solo para fines de desarrollo y depuración
 
 ### Permisos
@@ -160,8 +160,8 @@ vkt-header sigue principios de privacidad desde el diseño:
 2. **¿Las reglas desaparecen al reiniciar el navegador?**
    Las session rules se borran al reiniciar por diseño, y vkt-header vuelve a aplicar automáticamente todas las reglas activas al iniciar el navegador.
 
-3. **¿Algunas cabeceras no se pueden modificar?**
-   Las cabeceras protegidas por el navegador (Host, Origin, etc.) no pueden ser modificadas por extensiones. Es una restricción de seguridad del navegador, no un error.
+3. **¿Una cabecera no cambió?**
+   Chrome y Edge permiten que `declarativeNetRequest` fije `Host` y `Origin`, así que casi cualquier cabecera funciona. Firefox necesita permiso de host para el nuevo valor de `Host`, y esta extensión ya lo pide. Si el navegador rechaza una cabecera, la tarjeta de la regla la marca con ⚠ y la nombra: la regla se guarda, solo esa cabecera no se aplica.
 
 4. **¿Cómo transfiero reglas a otro dispositivo?**
    Abre Configuración → Exportar para descargar un respaldo JSON, luego impórtalo en el otro dispositivo (exportar es gratis; restaurar el respaldo requiere Pro).
